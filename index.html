@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
 <title>Web razvoj Osijek, automatizacija i eRačun | voidroute</title>
 <meta name="description" content="Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija. Javite nam se za ponudu.">
 <link rel="canonical" href="https://voidroute.dev/">
@@ -43,6 +44,7 @@
       "url": "https://voidroute.dev/",
       "logo": "https://voidroute.dev/assets/logo-full.png",
       "email": "info@voidroute.dev",
+      "telephone": "+385915864775",
       "description": "Development studio: web stranice, automatizacija procesa, eRačun i AI integracija."
     },
     {
@@ -174,8 +176,6 @@
   .btn-primary:hover { background: var(--accent-hover); color: var(--bg); }
   .btn-ghost { color: var(--text); border-color: var(--field-line); }
   .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
-  .btn[aria-disabled="true"] { border-style: dashed; cursor: not-allowed; }
-  .btn[aria-disabled="true"]:hover { border-color: var(--field-line); }
   .btn:disabled { opacity: .6; cursor: not-allowed; }
 
   /* Hero */
@@ -183,6 +183,7 @@
   .hero-foot { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); }
   .hero-foot .lead { margin: 0; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero-note a, .mail { white-space: nowrap; }
   .hero-note { color: var(--muted); font-size: 1rem; margin-top: 1rem; }
 
   /* Services: a plain list, read top to bottom */
@@ -309,9 +310,9 @@
         <div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#kontakt" data-hr="Zatražite ponudu" data-en="Request a quote">Zatražite ponudu</a>
-            <a class="btn btn-ghost" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakažite poziv" data-en="Book a call">Zakažite poziv</a>
+            <a class="btn btn-ghost" href="tel:+385915864775" data-hr="Nazovite nas" data-en="Call us">Nazovite nas</a>
           </div>
-          <p class="hero-note"><span data-hr="Poziv se ovdje još ne može zakazati, pa nam pišite na" data-en="You can't book a call here yet, so write to us at">Poziv se ovdje još ne može zakazati, pa nam pišite na</span> <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>.</p>
+          <p class="hero-note"><a href="tel:+385915864775" data-hr="091 586 4775" data-en="+385 91 586 4775">091 586 4775</a> <span data-hr="ili" data-en="or">ili</span> <a href="mailto:info@voidroute.dev">info@voidroute.dev</a></p>
         </div>
       </div>
     </div>
@@ -478,7 +479,7 @@
       <div class="contact-side">
         <h2 id="kontakt-title" data-hr="Recite nam što vam oduzima vrijeme" data-en="Tell us what's taking up your time">Recite nam što vam oduzima vrijeme</h2>
         <p class="lead" data-hr="Dovoljno je par rečenica." data-en="A few sentences are enough.">Dovoljno je par rečenica.</p>
-        <p><a class="btn btn-ghost" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakažite poziv" data-en="Book a call">Zakažite poziv</a></p>
+        <p><a class="mail" href="tel:+385915864775" data-hr="091 586 4775" data-en="+385 91 586 4775">091 586 4775</a></p>
         <p class="or" data-hr="Ili pišite na" data-en="Or write to">Ili pišite na</p>
         <p><a class="mail" id="route-end" href="mailto:info@voidroute.dev">info@voidroute.dev</a></p>
       </div>
@@ -486,7 +487,7 @@
       <div class="contact-form">
         <div class="notice" role="status" id="form-notice">
           <p><strong data-hr="Obrazac još ne radi." data-en="The form isn't working yet.">Obrazac još ne radi.</strong>
-          <span data-hr="Do tada nam pišite na info@voidroute.dev." data-en="Until then, write to us at info@voidroute.dev.">Do tada nam pišite na info@voidroute.dev.</span></p>
+          <span data-hr="Do tada nas nazovite ili pišite na info@voidroute.dev." data-en="Until then, call us or write to info@voidroute.dev.">Do tada nas nazovite ili pišite na info@voidroute.dev.</span></p>
         </div>
 
         <!-- Form is kept in the markup for later; it does not submit while disabled. -->
@@ -565,6 +566,8 @@
       <strong style="color:var(--text)">voidroute</strong> · <span data-hr="Development studio" data-en="Development studio">Development studio</span>
       <br>
       <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>
+      <br>
+      <a href="tel:+385915864775" data-hr="091 586 4775" data-en="+385 91 586 4775">091 586 4775</a>
     </div>
     <div>
       <button class="lang" type="button" id="lang-toggle-footer" aria-label="Switch language to English">EN</button>
@@ -629,10 +632,6 @@
   try { saved = localStorage.getItem("vr-lang"); } catch (e) {}
   if (saved === "en") apply("en");
 
-  // Placeholder CTAs: no calendar yet, so they do nothing and say so.
-  document.querySelectorAll('[data-placeholder="true"]').forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); });
-  });
 })();
 </script>
 
