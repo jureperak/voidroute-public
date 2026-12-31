@@ -27,6 +27,9 @@ meta("og:locale:alternate", "hr_HR");
 meta("twitter:title", TITLE);
 meta("twitter:description", DESCRIPTION);
 
+// English needs no Croatian letters, so that font file isn't worth preloading
+swap(/<link rel="preload" href="[^"]*outfit-latin-ext[^>]*>\n/, "");
+
 // Texts, collected so the structured data can reuse them
 const plain = (html) => html.replaceAll("&quot;", '"').replaceAll("&amp;", "&");
 const english = new Map([
