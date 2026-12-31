@@ -14,13 +14,13 @@ The English title, description and structured data are in that script. It stops 
 
 ## Logo
 
-All versions come from one drawing, in `assets/`:
+In `assets/`. The symbol is the logo's V, with its orange line turning into an r:
 
 - `logo.svg`: full logo, transparent, for dark backgrounds (site header)
 - `logo-full.svg`, `logo-full.png`: full logo on the dark background (the PNG is the link preview)
 - `logo-mark.svg`: only the symbol, transparent
 - `logo-icon.svg`, `logo-icon.png`: the symbol on a dark square, for profile pictures
-- `favicon.svg`, `apple-touch-icon.png`: browser tab and phone home screen
+- `favicon.svg`, `apple-touch-icon.png`: browser tab (same symbol, thicker lines) and phone home screen
 
 ## Contact form
 
