@@ -1,4 +1,5 @@
-# Keep the Worker's code and docs off the published site
+# Keep the Worker's code, tools and docs off the published site
 exclude:
   - worker
+  - tools
   - README.md

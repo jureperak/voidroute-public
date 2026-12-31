@@ -4,7 +4,14 @@
     <loc>https://voidroute.dev/</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="hr" href="https://voidroute.dev/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://voidroute.dev/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://voidroute.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voidroute.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://voidroute.dev/en/"/>
+  </url>
+  <url>
+    <loc>https://voidroute.dev/en/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="hr" href="https://voidroute.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://voidroute.dev/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://voidroute.dev/en/"/>
   </url>
 </urlset>

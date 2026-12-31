@@ -2,7 +2,15 @@
 
 Static site for https://voidroute.dev, served by GitHub Pages from `main`.
 
-Files: `index.html` (single page, Croatian default, English toggle), `sitemap.xml`, `robots.txt`, `CNAME`, `assets/`.
+Files: `index.html` (Croatian), `en/index.html` (English, generated), `sitemap.xml`, `robots.txt`, `CNAME`, `assets/`.
+
+**Edit only `index.html`.** Every text there has its English version in `data-en`. Then rebuild the English page and commit both:
+
+```sh
+node tools/build-en.mjs
+```
+
+The English title, description and structured data are in that script. It stops with an error if a text has no translation.
 
 ## Contact form
 

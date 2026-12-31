@@ -8,8 +8,8 @@
 <meta name="description" content="Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija. Javite nam se za ponudu.">
 <link rel="canonical" href="https://voidroute.dev/">
 <link rel="alternate" hreflang="hr" href="https://voidroute.dev/">
-<link rel="alternate" hreflang="en" href="https://voidroute.dev/">
-<link rel="alternate" hreflang="x-default" href="https://voidroute.dev/">
+<link rel="alternate" hreflang="en" href="https://voidroute.dev/en/">
+<link rel="alternate" hreflang="x-default" href="https://voidroute.dev/en/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B0E17">
 
@@ -148,7 +148,7 @@
   nav.main { display: none; gap: 2rem; margin-left: auto; margin-right: 1rem; }
   nav.main a { color: var(--text); text-decoration: none; }
   nav.main a:hover { color: var(--accent); }
-  .lang { background: none; color: var(--text); border: 0; font: inherit; font-weight: 600; cursor: pointer; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .lang { display: inline-flex; align-items: center; justify-content: center; color: var(--text); font-weight: 600; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
   .lang:hover { color: var(--accent); }
 
   /* The route: drawn by script in the page margins */
@@ -288,14 +288,14 @@
 </head>
 <body>
 
-<a class="skip" href="#glavni">Preskoči na sadržaj / Skip to content</a>
+<a class="skip" href="#glavni">Preskoči na sadržaj</a>
 
 <div class="wrap">
   <header class="site">
-    <a class="brand" href="#top" aria-label="voidroute, početna / home">
+    <a class="brand" href="#top" aria-label="voidroute, početna">
       <img src="/assets/logo-header.png" width="300" height="79" alt="voidroute, development studio">
     </a>
-    <nav class="main" aria-label="Glavna navigacija / Main navigation">
+    <nav class="main" aria-label="Glavna navigacija">
       <a href="#usluge" data-hr="Usluge" data-en="Services">Usluge</a>
       <a href="#portfelj" data-hr="Portfelj" data-en="Portfolio">Portfelj</a>
       <a href="#kako" data-hr="Kako radimo" data-en="How we work">Kako radimo</a>
@@ -303,7 +303,7 @@
       <a href="#kontakt" data-hr="Kontakt" data-en="Contact">Kontakt</a>
     </nav>
     <div class="header-actions">
-      <button class="lang" type="button" id="lang-toggle" aria-label="Switch language to English">EN</button>
+      <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
     </div>
   </header>
 </div>
@@ -588,70 +588,13 @@
       <a href="tel:+385915864775" data-hr="091 586 4775" data-en="+385 91 586 4775">091 586 4775</a>
     </div>
     <div>
-      <button class="lang" type="button" id="lang-toggle-footer" aria-label="Switch language to English">EN</button>
+      <a class="lang" href="/en/" hreflang="en" lang="en" aria-label="English (EN)">EN</a>
     </div>
     <div style="font-size:.85rem">
       © 2026 voidroute. <span data-hr="Bez praćenja i analitike." data-en="No tracking or analytics.">Bez praćenja i analitike.</span>
     </div>
   </div>
 </footer>
-
-<script>
-(function () {
-  var META = {
-    hr: {
-      title: "Web razvoj Osijek, automatizacija i eRačun | voidroute",
-      description: "Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija. Javite nam se za ponudu.",
-      ogLocale: "hr_HR"
-    },
-    en: {
-      title: "Web development Osijek, automation, eInvoicing | voidroute",
-      description: "Websites for small businesses, process automation, eInvoicing help and practical AI. Get in touch for a quote.",
-      ogLocale: "en_US"
-    }
-  };
-
-  var toggles = [document.getElementById("lang-toggle"), document.getElementById("lang-toggle-footer")];
-  var current = "hr";
-
-  function setMeta(lang) {
-    document.title = META[lang].title;
-    document.querySelector('meta[name="description"]').setAttribute("content", META[lang].description);
-    document.querySelector('meta[property="og:title"]').setAttribute("content", META[lang].title);
-    document.querySelector('meta[property="og:description"]').setAttribute("content", META[lang].description);
-    document.querySelector('meta[property="og:locale"]').setAttribute("content", META[lang].ogLocale);
-    document.querySelector('meta[name="twitter:title"]').setAttribute("content", META[lang].title);
-    document.querySelector('meta[name="twitter:description"]').setAttribute("content", META[lang].description);
-  }
-
-  function apply(lang) {
-    current = lang;
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-hr]").forEach(function (el) {
-      if (el.hasAttribute("data-" + lang)) {
-        el.textContent = el.getAttribute("data-" + lang);
-      }
-    });
-    toggles.forEach(function (btn) {
-      btn.textContent = lang === "hr" ? "EN" : "HR";
-      btn.setAttribute("aria-label", lang === "hr" ? "Switch language to English" : "Prebaci na hrvatski");
-    });
-    setMeta(lang);
-    try { localStorage.setItem("vr-lang", lang); } catch (e) {}
-  }
-
-  toggles.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      apply(current === "hr" ? "en" : "hr");
-    });
-  });
-
-  var saved = null;
-  try { saved = localStorage.getItem("vr-lang"); } catch (e) {}
-  if (saved === "en") apply("en");
-
-})();
-</script>
 
 <script>
 /* The route line: starts at the headline, changes sides between sections, ends at the email address. */
@@ -762,12 +705,8 @@
     failed: ["Upit nije poslan. Pokušajte ponovno, nazovite nas ili pišite na info@voidroute.dev.", "Your enquiry wasn't sent. Try again, call us or write to info@voidroute.dev."]
   };
 
-  /* Keeps both languages on the element, so the language switch updates it too. */
   function say(el, key) {
-    if (!key) { el.removeAttribute("data-hr"); el.removeAttribute("data-en"); el.textContent = ""; return; }
-    el.setAttribute("data-hr", TEXT[key][0]);
-    el.setAttribute("data-en", TEXT[key][1]);
-    el.textContent = TEXT[key][document.documentElement.lang === "en" ? 1 : 0];
+    el.textContent = key ? TEXT[key][document.documentElement.lang === "en" ? 1 : 0] : "";
   }
   function report(key) {
     status.className = "form-status " + (key === "ok" ? "ok" : "err");
