@@ -151,7 +151,7 @@
 
   /* The route: drawn by script in the page margins */
   main { position: relative; }
-  .route { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; will-change: transform; }
   .route path { fill: none; stroke-width: 4; stroke-linecap: round; }
   .route .track { stroke: var(--line); }
   .route .run { stroke: var(--accent); }
@@ -649,7 +649,7 @@
   var track = svg.querySelector(".track"), run = svg.querySelector(".run");
   var start = svg.querySelector(".start"), end = svg.querySelector(".end");
   var still = matchMedia("(prefers-reduced-motion: reduce)");
-  var total = 0, endY = 0, now = 0, frame = 0;
+  var total = 0, now = 0, frame = 0, last = 0, top = 0, knots = [];
 
   function build() {
     var box = main.getBoundingClientRect();
@@ -660,20 +660,29 @@
     var h1 = document.getElementById("hero-title");
     var y0 = h1.getBoundingClientRect().top - box.top + parseFloat(getComputedStyle(h1).fontSize) * .52;
     var mail = document.getElementById("route-end").getBoundingClientRect();
-    endY = mail.top - box.top + mail.height / 2;
+    var endY = mail.top - box.top + mail.height / 2;
     var dot = box.width < 700 ? 7 : 12;
     var side = 0, d = "M" + xs[0] + " " + (y0 + dot);
+    /* Scroll position -> line length. Each crossing is spread over a stretch of scrolling. */
+    var band = Math.min(innerHeight * .2, 180), len = 0, at = y0 + dot;
+    knots = [[at, 0]];
     Array.prototype.slice.call(main.querySelectorAll("section"), 1).forEach(function (sec) {
       var y = sec.getBoundingClientRect().top - box.top;
       var from = xs[side], to = xs[1 - side], dir = to > from ? 1 : -1;
       d += "V" + (y - r) + "Q" + from + " " + y + " " + (from + dir * r) + " " + y +
            "H" + (to - dir * r) + "Q" + to + " " + y + " " + to + " " + (y + r);
       side = 1 - side;
+      var before = len + (y - r - at);
+      var after = before + 2 * 1.6232 * r + Math.abs(to - from) - 2 * r;
+      knots.push([y - band, before - (band - r)], [y + band, after + (band - r)]);
+      len = after; at = y + r;
     });
     d += "V" + endY;
     track.setAttribute("d", d);
     run.setAttribute("d", d);
     total = run.getTotalLength();
+    knots.push([endY, total]);
+    top = box.top + scrollY;
     run.style.strokeDasharray = total;
     [[start, xs[0], y0], [end, xs[side], endY]].forEach(function (c) {
       c[0].setAttribute("cx", c[1]); c[0].setAttribute("cy", c[2]); c[0].setAttribute("r", dot);
@@ -685,23 +694,29 @@
   function goal() {
     var root = document.documentElement;
     if (still.matches || scrollY + innerHeight >= root.scrollHeight - 4) return total;
-    var y = innerHeight * .7 - main.getBoundingClientRect().top;
-    if (y >= endY) return total;
-    var lo = 0, hi = total;
-    while (hi - lo > 2) {
-      var mid = (lo + hi) / 2;
-      if (run.getPointAtLength(mid).y <= y) lo = mid; else hi = mid;
+    var y = scrollY + innerHeight * .7 - top;
+    if (y <= knots[0][0]) return 0;
+    for (var i = 1; i < knots.length; i++) {
+      var a = knots[i - 1], b = knots[i];
+      if (y < b[0]) return a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]);
     }
-    return lo;
+    return total;
+  }
+
+  function draw(time) {
+    var to = goal(), gap = to - now;
+    var step = last ? Math.min(time - last, 50) : 16;
+    last = time;
+    /* Same speed on 60 Hz and 120 Hz screens */
+    now = still.matches || Math.abs(gap) < .5 ? to : now + gap * (1 - Math.exp(-step / 110));
+    run.style.strokeDashoffset = total - now;
+    end.classList.toggle("on", now >= total - 2);
+    if (now !== to) frame = requestAnimationFrame(draw);
+    else frame = last = 0;
   }
 
   function tick() {
-    cancelAnimationFrame(frame);
-    var to = goal(), gap = to - now;
-    now = still.matches || Math.abs(gap) < 1 ? to : now + gap * .12;
-    run.style.strokeDashoffset = total - now;
-    end.classList.toggle("on", now >= total - 2);
-    if (now !== to) frame = requestAnimationFrame(tick);
+    if (!frame) frame = requestAnimationFrame(draw);
   }
 
   addEventListener("scroll", tick, { passive: true });
