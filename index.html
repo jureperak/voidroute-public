@@ -244,6 +244,9 @@
   .check { display: flex; gap: .75rem; align-items: flex-start; font-size: 1rem; line-height: 1.5; color: var(--muted); }
   .check input { width: 22px; height: 22px; min-height: 0; margin: .1rem 0 0; accent-color: var(--accent); flex: none; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .hint { font-size: .95rem; overflow-wrap: anywhere; }
+  .hint button { background: none; border: 0; padding: .25rem 0; font: inherit; color: var(--accent); text-align: left; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .hint button:hover { color: var(--accent-hover); }
   .form-status { margin-top: 1.25rem; }
   .form-status.ok { font-size: 1.25rem; line-height: 1.4; }
   .privacy.faq { border: 0; margin-top: 1rem; }
@@ -510,6 +513,7 @@
                 <label for="email"><span>Email</span> <span aria-hidden="true">*</span></label>
                 <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-err">
                 <div class="error" id="email-err" aria-live="polite"></div>
+                <div aria-live="polite"><p class="hint" id="email-hint" hidden><span data-hr="Jeste li mislili" data-en="Did you mean">Jeste li mislili</span> <button type="button"></button>?</p></div>
               </div>
             </div>
             <div class="form-row">
@@ -737,7 +741,7 @@
 /* The contact form: checks the fields, then sends them to the Worker, which emails them. */
 (function () {
   var form = document.getElementById("contact-form"), notice = document.getElementById("form-notice");
-  var set = form.querySelector("fieldset"), button = form.querySelector("button"), status = document.getElementById("form-status");
+  var set = form.querySelector("fieldset"), button = form.querySelector("button[type=submit]"), status = document.getElementById("form-status");
   var endpoint = form.dataset.endpoint, sitekey = form.dataset.sitekey;
   if (!endpoint || !sitekey) return;
   notice.hidden = true;
@@ -785,6 +789,40 @@
     document.getElementById(id).addEventListener(id === "project" || id === "consent" ? "change" : "input", function () {
       if (this.getAttribute("aria-invalid") && !wrong(id)) mark(id, false);
     });
+  });
+
+  /* Suggests a fix for a mistyped common email domain. Only a hint: it never blocks sending. */
+  var email = document.getElementById("email"), hint = document.getElementById("email-hint"), fix = hint.querySelector("button");
+  var COMMON = { "gmail.com": 1, "yahoo.com": 1, "icloud.com": 1, "hotmail.com": 2, "outlook.com": 2 }; /* typos allowed */
+  var REAL = ["mail.com", "email.com", "ymail.com", "cloud.com"]; /* real domains that look like typos */
+  function typos(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) {
+      d[i] = [i];
+      for (j = 1; j <= b.length; j++) {
+        if (!i) { d[0][j] = j; continue; }
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+    return d[a.length][b.length];
+  }
+  function suggest(address) {
+    var at = address.lastIndexOf("@"), domain = address.slice(at + 1).toLowerCase();
+    if (at < 1 || domain.length > 20 || COMMON[domain] || REAL.indexOf(domain) >= 0) return "";
+    var match = Object.keys(COMMON).filter(function (name) { return typos(domain, name) <= COMMON[name]; })[0];
+    return match ? address.slice(0, at + 1) + match : "";
+  }
+  email.addEventListener("change", function () {
+    fix.textContent = suggest(email.value.trim());
+    hint.hidden = !fix.textContent;
+  });
+  email.addEventListener("input", function () { hint.hidden = true; });
+  fix.addEventListener("click", function () {
+    email.value = fix.textContent;
+    hint.hidden = true;
+    mark("email", false);
+    email.focus();
   });
 
   /* Turnstile loads only when someone starts using the form. */
