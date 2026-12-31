@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voidroute — web razvoj Osijek, automatizacija i eRačun</title>
+<meta name="description" content="Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija. Javite nam se za ponudu.">
+<link rel="canonical" href="https://voidroute.dev/">
+<link rel="alternate" hreflang="hr" href="https://voidroute.dev/">
+<link rel="alternate" hreflang="en" href="https://voidroute.dev/">
+<link rel="alternate" hreflang="x-default" href="https://voidroute.dev/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B0E17">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="voidroute">
+<meta property="og:url" content="https://voidroute.dev/">
+<meta property="og:title" content="voidroute — web razvoj Osijek, automatizacija i eRačun">
+<meta property="og:description" content="Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija.">
+<meta property="og:image" content="https://voidroute.dev/assets/logo-full.png">
+<meta property="og:image:alt" content="voidroute, development studio">
+<meta property="og:locale" content="hr_HR">
+<meta property="og:locale:alternate" content="en_US">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="voidroute — web razvoj Osijek, automatizacija i eRačun">
+<meta name="twitter:description" content="Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija.">
+<meta name="twitter:image" content="https://voidroute.dev/assets/logo-full.png">
+
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://voidroute.dev/#organization",
+      "name": "voidroute",
+      "url": "https://voidroute.dev/",
+      "logo": "https://voidroute.dev/assets/logo-full.png",
+      "email": "info@voidroute.dev",
+      "description": "Development studio: web stranice, automatizacija procesa, eRačun i AI integracija."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://voidroute.dev/#website",
+      "url": "https://voidroute.dev/",
+      "name": "voidroute",
+      "inLanguage": ["hr", "en"],
+      "publisher": { "@id": "https://voidroute.dev/#organization" }
+    },
+    {
+      "@type": "Service",
+      "name": "Web stranice za male firme i obrtnike",
+      "provider": { "@id": "https://voidroute.dev/#organization" },
+      "areaServed": "HR",
+      "description": "Jasna web stranica za male firme i obrtnike, prilagođena mobitelu i tražilicama."
+    },
+    {
+      "@type": "Service",
+      "name": "Automatizacija procesa",
+      "provider": { "@id": "https://voidroute.dev/#organization" },
+      "areaServed": "HR",
+      "description": "Automatizacija ručnog unosa podataka i ponavljajućeg posla u uredu."
+    },
+    {
+      "@type": "Service",
+      "name": "Pomoć s eRačunom",
+      "provider": { "@id": "https://voidroute.dev/#organization" },
+      "areaServed": "HR",
+      "description": "Postavljanje, uvoz i integracija eRačuna s postojećim programom za fakturiranje."
+    },
+    {
+      "@type": "Service",
+      "name": "AI integracija",
+      "provider": { "@id": "https://voidroute.dev/#organization" },
+      "areaServed": "HR",
+      "description": "Praktične AI funkcije ugrađene u postojeći tok rada."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Koliko košta izrada?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Cijena ovisi o opsegu posla. Ponudu dajemo na upit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Koliko traje izrada web stranice?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Ovisi o opsegu. Rok dogovorimo u prvom razgovoru i upišemo u ponudu." }
+        },
+        {
+          "@type": "Question",
+          "name": "Radite li s postojećim programom za fakturiranje?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Da, ako program podržava uvoz ili API. To prvo provjerimo zajedno." }
+        },
+        {
+          "@type": "Question",
+          "name": "Što je eRačun i trebam li ga?",
+          "acceptedAnswer": { "@type": "Answer", "text": "eRačun je elektronički račun u standardnom formatu koji sustav šalje i prima. Pomažemo s postavljanjem. Obveze i rokove potvrdite s računovođom." }
+        },
+        {
+          "@type": "Question",
+          "name": "Mogu li sam mijenjati stranicu nakon predaje?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Da. Predajemo stranicu tako da možete mijenjati tekst i slike. Održavanje dogovorimo po potrebi." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0B0E17;
+    --panel: #151B2B;
+    --line: #243049;
+    --text: #FFFFFF;
+    --accent: #FF6B2C;
+    --accent-hover: #FF8A55;
+    --muted: #8A93A6;
+    --radius: 14px;
+    --max: 1120px;
+    --font: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-hover); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+  .skip {
+    position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--bg);
+    padding: .5rem 1rem; z-index: 10;
+  }
+  .skip:focus { left: 1rem; top: 1rem; }
+
+  header.site {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1rem 0; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: var(--bg); z-index: 5;
+  }
+  .brand img { height: 44px; width: auto; }
+  nav.main { display: none; gap: 1.5rem; }
+  nav.main a { color: var(--text); text-decoration: none; }
+  nav.main a:hover { color: var(--accent); }
+  .header-actions { display: flex; align-items: center; gap: .75rem; }
+
+  .lang {
+    background: transparent; color: var(--text); border: 1px solid var(--line);
+    border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .lang:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    border-radius: 10px; padding: .8rem 1.25rem; border: 2px solid transparent; min-height: 48px;
+    transition: background-color .15s, color .15s, border-color .15s;
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); }
+  .btn-primary:hover { background: var(--accent-hover); color: var(--bg); }
+  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn[aria-disabled="true"], .btn:disabled { opacity: .6; cursor: not-allowed; }
+
+  section { padding: 4.5rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
+  h3 { font-size: 1.2rem; }
+  p { margin: 0 0 1rem; }
+  .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; margin-bottom: .75rem; }
+  .lead { color: var(--muted); font-size: 1.15rem; max-width: 60ch; }
+
+  .hero { padding: 3.5rem 0 4.5rem; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .hero-note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+
+  .grid { display: grid; gap: 1.25rem; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem;
+  }
+  .card p { color: var(--muted); margin: 0; }
+  .icon { width: 40px; height: 40px; margin-bottom: 1rem; color: var(--accent); }
+
+  .badge {
+    display: inline-block; background: transparent; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 999px; padding: .2rem .7rem;
+    font-size: .8rem; font-weight: 600; margin-bottom: .9rem;
+  }
+  .concept-note { color: var(--muted); font-size: .9rem; border-top: 1px dashed var(--line); padding-top: .75rem; margin-top: 1rem; }
+
+  .steps { counter-reset: step; }
+  .step { position: relative; padding-left: 0; }
+  .step .num {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; margin-bottom: 1rem;
+  }
+
+  .about-grid { display: grid; gap: 2rem; align-items: start; }
+  .about-grid p { color: var(--muted); }
+
+  details.faq { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  details.faq summary {
+    cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex;
+    justify-content: space-between; gap: 1rem; color: var(--text);
+  }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
+  details.faq[open] summary::after { content: "−"; }
+  details.faq p { color: var(--muted); margin: .75rem 0 0; max-width: 70ch; }
+  details.faq summary:hover { color: var(--accent); }
+
+  .contact-grid { display: grid; gap: 2rem; }
+  form.contact { display: grid; gap: 1rem; }
+  .field { display: grid; gap: .35rem; }
+  .field label { font-weight: 500; }
+  .field .hint { color: var(--muted); font-size: .85rem; }
+  .field .error { color: #FF8A8A; font-size: .9rem; min-height: 0; }
+  input, select, textarea {
+    font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 10px; padding: .75rem .9rem; min-height: 48px; width: 100%;
+  }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A8A; }
+  .check { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; color: var(--muted); }
+  .check input { width: 20px; height: 20px; min-height: 0; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { min-height: 1.5em; font-weight: 500; }
+  .form-status.ok { color: var(--text); }
+  .form-status.err { color: #FF8A8A; }
+  .notice {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; color: var(--muted);
+  }
+  .notice strong { color: var(--text); }
+
+  footer.site {
+    border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .95rem;
+  }
+  .foot { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+  footer.site a { color: var(--text); }
+  footer.site a:hover { color: var(--accent); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+  /* Wider screens */
+  @media (min-width: 640px) {
+    .grid.services, .grid.cases { grid-template-columns: repeat(2, 1fr); }
+    .grid.steps { grid-template-columns: repeat(3, 1fr); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .foot { flex-direction: row; align-items: center; }
+  }
+  @media (min-width: 960px) {
+    nav.main { display: flex; }
+    .grid.services { grid-template-columns: repeat(4, 1fr); }
+    .grid.cases { grid-template-columns: repeat(3, 1fr); }
+    .about-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#glavni">Preskoči na sadržaj / Skip to content</a>
+
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="#top" aria-label="voidroute, početna / home">
+      <img src="/assets/logo-header.png" width="300" height="79" alt="voidroute, development studio">
+    </a>
+    <nav class="main" aria-label="Glavna navigacija / Main navigation">
+      <a href="#usluge" data-hr="Usluge" data-en="Services">Usluge</a>
+      <a href="#portfelj" data-hr="Portfelj" data-en="Portfolio">Portfelj</a>
+      <a href="#kako" data-hr="Kako radimo" data-en="How we work">Kako radimo</a>
+      <a href="#faq" data-hr="Pitanja" data-en="FAQ">Pitanja</a>
+      <a href="#kontakt" data-hr="Kontakt" data-en="Contact">Kontakt</a>
+    </nav>
+    <div class="header-actions">
+      <button class="lang" type="button" id="lang-toggle" aria-label="Switch language to English">EN</button>
+    </div>
+  </header>
+</div>
+
+<main id="glavni">
+
+  <!-- 1. Hero -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow" data-hr="Development studio" data-en="Development studio">Development studio</p>
+      <h1 id="hero-title" data-hr="Web stranice, automatizacija i eRačun za male firme" data-en="Websites, automation and eInvoicing for small businesses">Web stranice, automatizacija i eRačun za male firme</h1>
+      <p class="lead" data-hr="Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari." data-en="We build simple websites, cut manual data entry and help with eInvoicing. Short, clear and without extras.">Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a>
+        <a class="btn btn-ghost" href="#kontakt" data-hr="Zatraži ponudu" data-en="Request a quote">Zatraži ponudu</a>
+      </div>
+      <p class="hero-note"><span data-hr="Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na" data-en="The booking calendar is coming soon. Until then, write to">Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na</span> <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>.</p>
+    </div>
+  </section>
+
+  <!-- 2. Services -->
+  <section id="usluge" aria-labelledby="usluge-title">
+    <div class="wrap">
+      <p class="eyebrow" data-hr="Usluge" data-en="Services">Usluge</p>
+      <h2 id="usluge-title" data-hr="Što radimo" data-en="What we do">Što radimo</h2>
+      <p class="lead" data-hr="Četiri stvari, za male firme i obrtnike." data-en="Four things, for small businesses and craftspeople.">Četiri stvari, za male firme i obrtnike.</p>
+      <div class="grid services">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3 data-hr="Web stranice za male firme i obrtnike" data-en="Websites for small businesses and craftspeople">Web stranice za male firme i obrtnike</h3>
+          <p data-hr="Jasna stranica koja se dobro vidi na mobitelu i u Googleu. Kontakt, usluge i radno vrijeme na prvom pogledu." data-en="A clear site that looks good on a phone and shows up in Google. Contact, services and opening hours at a glance.">Jasna stranica koja se dobro vidi na mobitelu i u Googleu. Kontakt, usluge i radno vrijeme na prvom pogledu.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4 6h6v4H4zM14 14h6v4h-6zM10 8h4v8"/><circle cx="19" cy="6" r="2"/></svg>
+          <h3 data-hr="Automatizacija procesa" data-en="Process automation">Automatizacija procesa</h3>
+          <p data-hr="Manje ručnog unosa i ponavljajućeg posla u uredu. Povezujemo alate koje već koristite." data-en="Less manual entry and repetitive office work. We connect the tools you already use.">Manje ručnog unosa i ponavljajućeg posla u uredu. Povezujemo alate koje već koristite.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg>
+          <h3 data-hr="Pomoć s eRačunom" data-en="eInvoicing help">Pomoć s eRačunom</h3>
+          <p data-hr="Postavljanje eRačuna, uvoz i povezivanje s vašim programom za fakturiranje." data-en="Setting up eInvoicing, importing invoices and connecting them to your invoicing software.">Postavljanje eRačuna, uvoz i povezivanje s vašim programom za fakturiranje.</p>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+          <h3 data-hr="AI integracija" data-en="AI integration">AI integracija</h3>
+          <p data-hr="Praktične AI funkcije ugrađene u postojeći tok rada. Bez hype-a, samo ono što stvarno pomaže." data-en="Practical AI features built into the way you already work. No hype, only what actually helps.">Praktične AI funkcije ugrađene u postojeći tok rada. Bez hype-a, samo ono što stvarno pomaže.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Concept portfolio -->
+  <section id="portfelj" aria-labelledby="portfelj-title">
+    <div class="wrap">
+      <p class="eyebrow" data-hr="Portfelj" data-en="Portfolio">Portfelj</p>
+      <h2 id="portfelj-title" data-hr="Koncepti i demonstracije" data-en="Concepts and demonstrations">Koncepti i demonstracije</h2>
+      <p class="lead" data-hr="Ovo su koncepti, ne radovi za klijente. Pokazuju što bismo mogli napraviti za vašu firmu." data-en="These are concepts, not client work. They show what we could build for your business.">Ovo su koncepti, ne radovi za klijente. Pokazuju što bismo mogli napraviti za vašu firmu.</p>
+      <div class="grid cases">
+        <article class="card">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+          <h3>Ember Atelier</h3>
+          <p data-hr="Personalizirani 3D printani ukrasi za dom. Koncept web stranice s katalogom i narudžbom." data-en="Personalised 3D-printed home decor. Concept website with a catalogue and ordering.">Personalizirani 3D printani ukrasi za dom. Koncept web stranice s katalogom i narudžbom.</p>
+          <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+        </article>
+        <article class="card">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+          <h3 data-hr="Autoservis Radoslav" data-en="Autoservis Radoslav">Autoservis Radoslav</h3>
+          <p data-hr="Koncept autoservisa s automatskim unosom računa dobavljača, bez ručnog prepisivanja." data-en="Concept for a car repair shop with automatic intake of supplier invoices, with no manual retyping.">Koncept autoservisa s automatskim unosom računa dobavljača, bez ručnog prepisivanja.</p>
+          <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+        </article>
+        <article class="card">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+          <h3 data-hr="Kemijsko čišćenje" data-en="Dry cleaner">Kemijsko čišćenje</h3>
+          <p data-hr="Koncept za online narudžbu i rezervaciju termina za predaju i preuzimanje odjeće." data-en="Concept for online orders and booking a slot to drop off and collect clothes.">Koncept za online narudžbu i rezervaciju termina za predaju i preuzimanje odjeće.</p>
+          <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How we work -->
+  <section id="kako" aria-labelledby="kako-title">
+    <div class="wrap">
+      <p class="eyebrow" data-hr="Kako radimo" data-en="How we work">Kako radimo</p>
+      <h2 id="kako-title" data-hr="Tri koraka" data-en="Three steps">Tri koraka</h2>
+      <div class="grid steps">
+        <article class="card step">
+          <div class="num" aria-hidden="true">1</div>
+          <h3 data-hr="Razgovor" data-en="Talk">Razgovor</h3>
+          <p data-hr="Javite se i kratko razgovaramo o tome što trebate i što vas muči." data-en="You get in touch and we talk briefly about what you need and what is slowing you down.">Javite se i kratko razgovaramo o tome što trebate i što vas muči.</p>
+        </article>
+        <article class="card step">
+          <div class="num" aria-hidden="true">2</div>
+          <h3 data-hr="Ponuda" data-en="Quote">Ponuda</h3>
+          <p data-hr="Dobijete jasnu ponudu s opsegom i cijenom, bez skrivenih stavki." data-en="You get a clear quote with scope and price, with no hidden items.">Dobijete jasnu ponudu s opsegom i cijenom, bez skrivenih stavki.</p>
+        </article>
+        <article class="card step">
+          <div class="num" aria-hidden="true">3</div>
+          <h3 data-hr="Izrada i predaja" data-en="Build and handover">Izrada i predaja</h3>
+          <p data-hr="Radimo u kratkim koracima i pokazujemo napredak. Na kraju predajemo sve i objašnjavamo kako s time dalje." data-en="We work in short steps and show progress as we go. At the end we hand everything over and explain how to carry on.">Radimo u kratkim koracima i pokazujemo napredak. Na kraju predajemo sve i objašnjavamo kako s time dalje.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. About -->
+  <section id="o-nama" aria-labelledby="o-nama-title">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow" data-hr="O studiju" data-en="About the studio">O studiju</p>
+        <h2 id="o-nama-title" data-hr="Mali studio, jasni dogovori" data-en="A small studio, clear agreements">Mali studio, jasni dogovori</h2>
+      </div>
+      <div>
+        <p data-hr="voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti." data-en="voidroute is a small development studio. We build websites, automation and tools that solve a concrete problem, without unnecessary complexity.">voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti.</p>
+        <p data-hr="Radimo s klijentima iz Osijeka i šire. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku." data-en="We work with clients from Osijek and beyond. Everything we hand over you can maintain yourself, and we can agree on support if you need it.">Radimo s klijentima iz Osijeka i šire. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title" data-hr="Česta pitanja" data-en="Frequently asked questions">Česta pitanja</h2>
+
+      <details class="faq">
+        <summary data-hr="Koliko košta izrada?" data-en="How much does it cost?">Koliko košta izrada?</summary>
+        <p data-hr="Cijena ovisi o opsegu posla. Ponudu dajemo na upit." data-en="The price depends on the scope of work. We give a quote on request.">Cijena ovisi o opsegu posla. Ponudu dajemo na upit.</p>
+      </details>
+      <details class="faq">
+        <summary data-hr="Koliko traje izrada web stranice?" data-en="How long does a website take?">Koliko traje izrada web stranice?</summary>
+        <p data-hr="Ovisi o opsegu. Rok dogovorimo u prvom razgovoru i upišemo u ponudu." data-en="It depends on the scope. We agree on a timeline in the first call and put it in the quote.">Ovisi o opsegu. Rok dogovorimo u prvom razgovoru i upišemo u ponudu.</p>
+      </details>
+      <details class="faq">
+        <summary data-hr="Radite li s postojećim programom za fakturiranje?" data-en="Do you work with my existing invoicing software?">Radite li s postojećim programom za fakturiranje?</summary>
+        <p data-hr="Da, ako program podržava uvoz ili API. To prvo provjerimo zajedno." data-en="Yes, if the software supports import or an API. We check that together first.">Da, ako program podržava uvoz ili API. To prvo provjerimo zajedno.</p>
+      </details>
+      <details class="faq">
+        <summary data-hr="Što je eRačun i trebam li ga?" data-en="What is eInvoicing, and do I need it?">Što je eRačun i trebam li ga?</summary>
+        <p data-hr="eRačun je elektronički račun u standardnom formatu koji sustav šalje i prima. Pomažemo s postavljanjem. Obveze i rokove potvrdite s računovođom." data-en="eInvoicing is an electronic invoice in a standard format that the system sends and receives. We help with setup. Check your obligations and deadlines with your accountant.">eRačun je elektronički račun u standardnom formatu koji sustav šalje i prima. Pomažemo s postavljanjem. Obveze i rokove potvrdite s računovođom.</p>
+      </details>
+      <details class="faq">
+        <summary data-hr="Mogu li sam mijenjati stranicu nakon predaje?" data-en="Can I edit the site myself after handover?">Mogu li sam mijenjati stranicu nakon predaje?</summary>
+        <p data-hr="Da. Predajemo stranicu tako da možete mijenjati tekst i slike. Održavanje dogovorimo po potrebi." data-en="Yes. We hand the site over so you can change text and images. We agree on maintenance if you need it.">Da. Predajemo stranicu tako da možete mijenjati tekst i slike. Održavanje dogovorimo po potrebi.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 7. Contact -->
+  <section id="kontakt" aria-labelledby="kontakt-title">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow" data-hr="Kontakt" data-en="Contact">Kontakt</p>
+        <h2 id="kontakt-title" data-hr="Javite nam se" data-en="Get in touch">Javite nam se</h2>
+        <p class="lead" data-hr="Opišite projekt u nekoliko rečenica. Odgovaramo u roku od jednog radnog dana." data-en="Describe your project in a few sentences. We reply within one working day.">Opišite projekt u nekoliko rečenica. Odgovaramo u roku od jednog radnog dana.</p>
+        <p><a class="btn btn-primary" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a></p>
+        <p data-hr="Ili pišite na" data-en="Or write to">Ili pišite na</p>
+        <p><a href="mailto:info@voidroute.dev">info@voidroute.dev</a></p>
+      </div>
+
+      <div>
+        <div class="notice" role="status" id="form-notice">
+          <p><strong data-hr="Obrazac trenutno nije aktivan." data-en="The form is not active yet.">Obrazac trenutno nije aktivan.</strong>
+          <span data-hr="Za sada nam pišite na info@voidroute.dev." data-en="For now, please write to info@voidroute.dev.">Za sada nam pišite na info@voidroute.dev.</span></p>
+        </div>
+
+        <!-- Form is kept in the markup for later; it does not submit while disabled. -->
+        <form class="contact" id="contact-form" action="/api/contact" method="post" novalidate style="margin-top:1.25rem">
+          <fieldset disabled style="border:0;padding:0;margin:0;display:grid;gap:1rem;">
+            <div class="form-row">
+              <div class="field">
+                <label for="name"><span data-hr="Ime i prezime" data-en="Full name">Ime i prezime</span> <span aria-hidden="true">*</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+                <div class="error" id="name-err" aria-live="polite"></div>
+              </div>
+              <div class="field">
+                <label for="email"><span>Email</span> <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+                <div class="error" id="email-err" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="phone"><span data-hr="Telefon (opcionalno)" data-en="Phone (optional)">Telefon (opcionalno)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div class="field">
+                <label for="project"><span data-hr="Vrsta projekta" data-en="Project type">Vrsta projekta</span> <span aria-hidden="true">*</span></label>
+                <select id="project" name="project" required aria-describedby="project-err">
+                  <option value="" data-hr="Odaberite" data-en="Choose">Odaberite</option>
+                  <option value="web" data-hr="Web stranica" data-en="Website">Web stranica</option>
+                  <option value="auto" data-hr="Automatizacija procesa" data-en="Process automation">Automatizacija procesa</option>
+                  <option value="eracun" data-hr="eRačun" data-en="eInvoicing">eRačun</option>
+                  <option value="ai" data-hr="AI integracija" data-en="AI integration">AI integracija</option>
+                  <option value="other" data-hr="Nešto drugo" data-en="Something else">Nešto drugo</option>
+                </select>
+                <div class="error" id="project-err" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="budget"><span data-hr="Okvirni budžet" data-en="Budget range">Okvirni budžet</span></label>
+              <select id="budget" name="budget">
+                <option value="" data-hr="Odaberite" data-en="Choose">Odaberite</option>
+                <option value="lt1k" data-hr="Do 1.000 €" data-en="Up to €1,000">Do 1.000 €</option>
+                <option value="1k3k" data-hr="1.000 – 3.000 €" data-en="€1,000 – €3,000">1.000 – 3.000 €</option>
+                <option value="3k8k" data-hr="3.000 – 8.000 €" data-en="€3,000 – €8,000">3.000 – 8.000 €</option>
+                <option value="gt8k" data-hr="Više od 8.000 €" data-en="More than €8,000">Više od 8.000 €</option>
+                <option value="unknown" data-hr="Još ne znam" data-en="Not sure yet">Još ne znam</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message"><span data-hr="Poruka" data-en="Message">Poruka</span> <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" required aria-describedby="message-err"></textarea>
+              <div class="error" id="message-err" aria-live="polite"></div>
+            </div>
+            <label class="check">
+              <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-err">
+              <span data-hr="Slažem se da voidroute obradi moje podatke radi odgovora na upit. Podatke ne prodajemo niti dijelimo s trećim stranama." data-en="I agree that voidroute may process my details to reply to my enquiry. We do not sell or share them with third parties.">Slažem se da voidroute obradi moje podatke radi odgovora na upit. Podatke ne prodajemo niti dijelimo s trećim stranama.</span>
+            </label>
+            <div class="error" id="consent-err" aria-live="polite"></div>
+            <!-- Honeypot: hidden from people, filled by bots. -->
+            <div class="hp" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div>
+              <button class="btn btn-primary" type="submit" disabled data-hr="Pošalji upit" data-en="Send enquiry">Pošalji upit</button>
+            </div>
+          </fieldset>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--text)">voidroute</strong> · <span data-hr="Development studio" data-en="Development studio">Development studio</span>
+      <br>
+      <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>
+    </div>
+    <div>
+      <button class="lang" type="button" id="lang-toggle-footer" aria-label="Switch language to English">EN</button>
+    </div>
+    <div style="font-size:.85rem">
+      © 2026 voidroute. <span data-hr="Bez praćenja i analitike." data-en="No tracking or analytics.">Bez praćenja i analitike.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var META = {
+    hr: {
+      title: "voidroute — web razvoj Osijek, automatizacija i eRačun",
+      description: "Web stranice za male firme, automatizacija procesa, pomoć s eRačunom i AI integracija. Javite nam se za ponudu.",
+      ogLocale: "hr_HR"
+    },
+    en: {
+      title: "voidroute — web development Osijek, automation, eInvoicing",
+      description: "Websites for small businesses, process automation, eInvoicing help and practical AI. Get in touch for a quote.",
+      ogLocale: "en_US"
+    }
+  };
+
+  var toggles = [document.getElementById("lang-toggle"), document.getElementById("lang-toggle-footer")];
+  var current = "hr";
+
+  function setMeta(lang) {
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').setAttribute("content", META[lang].description);
+    document.querySelector('meta[property="og:title"]').setAttribute("content", META[lang].title);
+    document.querySelector('meta[property="og:description"]').setAttribute("content", META[lang].description);
+    document.querySelector('meta[property="og:locale"]').setAttribute("content", META[lang].ogLocale);
+    document.querySelector('meta[name="twitter:title"]').setAttribute("content", META[lang].title);
+    document.querySelector('meta[name="twitter:description"]').setAttribute("content", META[lang].description);
+  }
+
+  function apply(lang) {
+    current = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-hr]").forEach(function (el) {
+      if (el.hasAttribute("data-" + lang)) {
+        el.textContent = el.getAttribute("data-" + lang);
+      }
+    });
+    toggles.forEach(function (btn) {
+      btn.textContent = lang === "hr" ? "EN" : "HR";
+      btn.setAttribute("aria-label", lang === "hr" ? "Switch language to English" : "Prebaci na hrvatski");
+    });
+    setMeta(lang);
+    try { localStorage.setItem("vr-lang", lang); } catch (e) {}
+  }
+
+  toggles.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      apply(current === "hr" ? "en" : "hr");
+    });
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem("vr-lang"); } catch (e) {}
+  if (saved === "en") apply("en");
+
+  // Placeholder CTAs: no calendar yet, so they do nothing and say so.
+  document.querySelectorAll('[data-placeholder="true"]').forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); });
+  });
+})();
+</script>
+
+</body>
+</html>

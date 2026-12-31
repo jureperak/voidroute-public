@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" role="img" aria-label="voidroute">
+  <path d="M2 6 L14 34 L20 34" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 22 C 16 22, 16 12, 24 12 L 34 12" fill="none" stroke="#FF6B2C" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="34" cy="12" r="2.8" fill="#FF6B2C"/>
+  <text x="42" y="27" font-family="Outfit, Helvetica, Arial, sans-serif" font-weight="600" font-size="22" fill="#FFFFFF">void<tspan fill="#FF6B2C">r</tspan>oute</text>
+</svg>
