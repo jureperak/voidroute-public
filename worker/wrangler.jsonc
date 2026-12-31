@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "voidroute-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://voidroute.dev",
+    "MAIL_FROM": "voidroute obrazac <obrazac@voidroute.dev>",
+    "MAIL_TO": "info@voidroute.dev"
+  },
+  // Secrets, set with `npx wrangler secret put <name>`: RESEND_API_KEY, TURNSTILE_SECRET
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

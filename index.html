@@ -230,6 +230,7 @@
   .contact-side .or { color: var(--muted); margin-bottom: -1.25rem; }
   .contact-form { background: var(--panel); border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
   form.contact { margin-top: 1.75rem; }
+  .notice[hidden] + form.contact { margin-top: 0; }
   form.contact fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1.25rem; }
   .form-row { display: grid; gap: 1.25rem; }
   .field { display: grid; gap: .4rem; align-content: start; }
@@ -243,6 +244,12 @@
   .check { display: flex; gap: .75rem; align-items: flex-start; font-size: 1rem; line-height: 1.5; color: var(--muted); }
   .check input { width: 22px; height: 22px; min-height: 0; margin: .1rem 0 0; accent-color: var(--accent); flex: none; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .form-status { margin-top: 1.25rem; }
+  .form-status.ok { font-size: 1.25rem; line-height: 1.4; }
+  .privacy.faq { border: 0; margin-top: 1rem; }
+  .privacy.faq summary { font-size: 1.0625rem; }
+  .privacy.faq p { padding: 0 0 .9rem; font-size: 1rem; }
+  [hidden] { display: none !important; }
   .notice { color: var(--muted); }
   .notice strong { display: block; color: var(--text); font-size: 1.25rem; font-weight: 500; }
 
@@ -485,30 +492,30 @@
       </div>
 
       <div class="contact-form">
-        <div class="notice" role="status" id="form-notice">
-          <p><strong data-hr="Obrazac još ne radi." data-en="The form isn't working yet.">Obrazac još ne radi.</strong>
-          <span data-hr="Do tada nas nazovite ili pišite na info@voidroute.dev." data-en="Until then, call us or write to info@voidroute.dev.">Do tada nas nazovite ili pišite na info@voidroute.dev.</span></p>
+        <div class="notice" id="form-notice">
+          <p><strong data-hr="Obrazac se ne može učitati." data-en="The form can't load.">Obrazac se ne može učitati.</strong>
+          <span data-hr="Nazovite nas ili pišite na info@voidroute.dev." data-en="Call us or write to info@voidroute.dev.">Nazovite nas ili pišite na info@voidroute.dev.</span></p>
         </div>
 
-        <!-- Form is kept in the markup for later; it does not submit while disabled. -->
-        <form class="contact" id="contact-form" action="/api/contact" method="post" novalidate>
+        <!-- data-endpoint: the Worker in worker/. data-sitekey: Cloudflare Turnstile. Without both, the form stays off. -->
+        <form class="contact" id="contact-form" data-endpoint="" data-sitekey="" novalidate>
           <fieldset disabled>
             <div class="form-row">
               <div class="field">
                 <label for="name"><span data-hr="Ime i prezime" data-en="Full name">Ime i prezime</span> <span aria-hidden="true">*</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+                <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-err">
                 <div class="error" id="name-err" aria-live="polite"></div>
               </div>
               <div class="field">
                 <label for="email"><span>Email</span> <span aria-hidden="true">*</span></label>
-                <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-err">
                 <div class="error" id="email-err" aria-live="polite"></div>
               </div>
             </div>
             <div class="form-row">
               <div class="field">
                 <label for="phone"><span data-hr="Telefon (opcionalno)" data-en="Phone (optional)">Telefon (opcionalno)</span></label>
-                <input id="phone" name="phone" type="tel" autocomplete="tel">
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
               </div>
               <div class="field">
                 <label for="project"><span data-hr="Vrsta projekta" data-en="Project type">Vrsta projekta</span> <span aria-hidden="true">*</span></label>
@@ -536,25 +543,32 @@
             </div>
             <div class="field">
               <label for="message"><span data-hr="Poruka" data-en="Message">Poruka</span> <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" required aria-describedby="message-err"></textarea>
+              <textarea id="message" name="message" maxlength="5000" required aria-describedby="message-err"></textarea>
               <div class="error" id="message-err" aria-live="polite"></div>
             </div>
             <label class="check">
               <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-err">
-              <span data-hr="Slažem se da voidroute obradi moje podatke radi odgovora na upit. Podatke ne prodajemo niti dijelimo s trećim stranama." data-en="I agree that voidroute may process my details to reply to my enquiry. We do not sell or share them with third parties.">Slažem se da voidroute obradi moje podatke radi odgovora na upit. Podatke ne prodajemo niti dijelimo s trećim stranama.</span>
+              <span data-hr="Slažem se da voidroute koristi ove podatke kako bi odgovorio na moj upit." data-en="I agree that voidroute may use these details to reply to my enquiry.">Slažem se da voidroute koristi ove podatke kako bi odgovorio na moj upit.</span>
             </label>
             <div class="error" id="consent-err" aria-live="polite"></div>
             <!-- Honeypot: hidden from people, filled by bots. -->
             <div class="hp" aria-hidden="true">
-              <label for="website">Website</label>
-              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+              <label for="reference">Reference</label>
+              <input id="reference" name="reference" type="text" tabindex="-1" autocomplete="off">
             </div>
+            <div id="captcha"></div>
             <div>
-              <button class="btn btn-primary" type="submit" disabled data-hr="Pošaljite upit" data-en="Send enquiry">Pošaljite upit</button>
+              <button class="btn btn-primary" type="submit" data-hr="Pošaljite upit" data-en="Send enquiry">Pošaljite upit</button>
             </div>
           </fieldset>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-status" id="form-status" role="status" tabindex="-1"></p>
         </form>
+        <details class="faq privacy" id="privatnost">
+          <summary data-hr="Što radimo s vašim podacima" data-en="What we do with your details">Što radimo s vašim podacima</summary>
+          <p data-hr="Podatke iz obrasca koristimo samo da vam odgovorimo na upit. Ne prodajemo ih i ne šaljemo vam reklame." data-en="We use the details from the form only to reply to your enquiry. We don't sell them or send you ads.">Podatke iz obrasca koristimo samo da vam odgovorimo na upit. Ne prodajemo ih i ne šaljemo vam reklame.</p>
+          <p data-hr="Poruka nam stiže e-poštom. Na tom putu obrađuju je Cloudflare (prijem i zaštita od spama), Resend (slanje), Porkbun (prosljeđivanje) i Google (naš e-sandučić). Sama stranica poruke ne sprema." data-en="Your message reaches us by email. On the way it is processed by Cloudflare (receiving it and blocking spam), Resend (sending), Porkbun (forwarding) and Google (our mailbox). The website itself doesn't store messages.">Poruka nam stiže e-poštom. Na tom putu obrađuju je Cloudflare (prijem i zaštita od spama), Resend (slanje), Porkbun (prosljeđivanje) i Google (naš e-sandučić). Sama stranica poruke ne sprema.</p>
+          <p data-hr="Možete tražiti da vam pokažemo, ispravimo ili obrišemo podatke. Pišite na info@voidroute.dev. Ako mislite da nešto ne radimo kako treba, možete se obratiti i Agenciji za zaštitu osobnih podataka (AZOP)." data-en="You can ask us to show, correct or delete your details. Write to info@voidroute.dev. If you think we're doing something wrong, you can also contact the Croatian Personal Data Protection Agency (AZOP).">Možete tražiti da vam pokažemo, ispravimo ili obrišemo podatke. Pišite na info@voidroute.dev. Ako mislite da nešto ne radimo kako treba, možete se obratiti i Agenciji za zaštitu osobnih podataka (AZOP).</p>
+        </details>
       </div>
     </div>
   </section>
@@ -716,6 +730,137 @@
   if ("ResizeObserver" in window) new ResizeObserver(build).observe(main);
   addEventListener("resize", build);
   build();
+})();
+</script>
+
+<script>
+/* The contact form: checks the fields, then sends them to the Worker, which emails them. */
+(function () {
+  var form = document.getElementById("contact-form"), notice = document.getElementById("form-notice");
+  var set = form.querySelector("fieldset"), button = form.querySelector("button"), status = document.getElementById("form-status");
+  var endpoint = form.dataset.endpoint, sitekey = form.dataset.sitekey;
+  if (!endpoint || !sitekey) return;
+  notice.hidden = true;
+  set.disabled = false;
+
+  var TEXT = {
+    name: ["Upišite ime i prezime.", "Enter your name."],
+    email: ["Upišite ispravnu e-mail adresu, npr. ana@primjer.hr.", "Enter a valid email address, for example ana@example.com."],
+    project: ["Odaberite vrstu projekta.", "Choose a project type."],
+    message: ["Napišite nam par riječi o tome što vam treba.", "Write a few words about what you need."],
+    consent: ["Bez pristanka vam ne možemo odgovoriti.", "We can't reply without your consent."],
+    send: ["Pošaljite upit", "Send enquiry"],
+    sending: ["Šaljemo...", "Sending..."],
+    ok: ["Hvala! Vaš upit je poslan. Odgovorit ćemo vam e-mailom.", "Thank you! Your enquiry has been sent. We'll reply by email."],
+    fields: ["Provjerite označena polja.", "Check the marked fields."],
+    captcha: ["Provjera protiv spama nije prošla. Pokušajte ponovno ili pišite na info@voidroute.dev.", "The spam check didn't go through. Try again or write to info@voidroute.dev."],
+    rate: ["Previše pokušaja zaredom. Pričekajte minutu pa pokušajte ponovno.", "Too many attempts in a row. Wait a minute and try again."],
+    failed: ["Upit nije poslan. Pokušajte ponovno, nazovite nas ili pišite na info@voidroute.dev.", "Your enquiry wasn't sent. Try again, call us or write to info@voidroute.dev."]
+  };
+
+  /* Keeps both languages on the element, so the language switch updates it too. */
+  function say(el, key) {
+    if (!key) { el.removeAttribute("data-hr"); el.removeAttribute("data-en"); el.textContent = ""; return; }
+    el.setAttribute("data-hr", TEXT[key][0]);
+    el.setAttribute("data-en", TEXT[key][1]);
+    el.textContent = TEXT[key][document.documentElement.lang === "en" ? 1 : 0];
+  }
+  function report(key) {
+    status.className = "form-status " + (key === "ok" ? "ok" : "err");
+    say(status, key);
+  }
+  var CHECKED = ["name", "email", "project", "message", "consent"];
+  function mark(id, wrong) {
+    var input = document.getElementById(id);
+    if (wrong) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+    say(document.getElementById(id + "-err"), wrong ? id : null);
+  }
+  function wrong(id) {
+    var input = document.getElementById(id);
+    if (id === "consent") return !input.checked;
+    if (id === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+    return !input.value.trim();
+  }
+  CHECKED.forEach(function (id) {
+    document.getElementById(id).addEventListener(id === "project" || id === "consent" ? "change" : "input", function () {
+      if (this.getAttribute("aria-invalid") && !wrong(id)) mark(id, false);
+    });
+  });
+
+  /* Turnstile loads only when someone starts using the form. */
+  var widget, token = "", waiting = [], loading;
+  function give(value) {
+    token = value;
+    waiting.splice(0).forEach(function (resolve) { resolve(value); });
+  }
+  function load() {
+    if (loading) return;
+    loading = true;
+    window.formCaptcha = function () {
+      widget = turnstile.render("#captcha", {
+        sitekey: sitekey, theme: "dark", size: "flexible", appearance: "interaction-only", language: document.documentElement.lang,
+        callback: give,
+        "expired-callback": function () { token = ""; },
+        "error-callback": function () { give(""); return true; }
+      });
+    };
+    var script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=formCaptcha";
+    script.onerror = function () { loading = false; script.remove(); give(""); };
+    document.head.appendChild(script);
+  }
+  function getToken() {
+    load();
+    if (token) return Promise.resolve(token);
+    return new Promise(function (resolve) {
+      waiting.push(resolve);
+      setTimeout(function () { resolve(""); }, 30000);
+    });
+  }
+  form.addEventListener("focusin", load, { once: true });
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (button.disabled) return;
+    var bad = CHECKED.filter(function (id) { var is = wrong(id); mark(id, is); return is; });
+    if (bad.length) { report("fields"); document.getElementById(bad[0]).focus(); return; }
+
+    var data = { consent: true };
+    ["name", "email", "phone", "project", "budget", "message", "reference"].forEach(function (id) {
+      data[id] = document.getElementById(id).value;
+    });
+    button.disabled = true;
+    say(button, "sending");
+    report(null);
+    getToken().then(function (value) {
+      if (!value) return "captcha";
+      data.token = value;
+      return fetch(endpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
+        signal: AbortSignal.timeout(25000)
+      }).then(function (response) {
+        if (response.ok) return "ok";
+        return response.json().then(function (answer) {
+          if (answer.error === "fields") {
+            answer.fields.forEach(function (id) { if (CHECKED.indexOf(id) >= 0) mark(id, true); });
+          }
+          return TEXT[answer.error] && answer.error !== "send" ? answer.error : "failed";
+        });
+      });
+    }).catch(function () { return "failed"; }).then(function (result) {
+      button.disabled = false;
+      say(button, "send");
+      token = "";
+      if (result === "ok") {
+        form.reset();
+        set.hidden = true;
+      } else if (widget !== undefined) {
+        turnstile.reset(widget);
+      }
+      report(result);
+      status.focus();
+    });
+  });
 })();
 </script>
 
