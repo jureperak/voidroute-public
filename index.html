@@ -124,155 +124,152 @@
     --accent: #FF6B2C;
     --accent-hover: #FF8A55;
     --muted: #8A93A6;
-    --radius: 14px;
-    --max: 1120px;
+    --field-line: #66718A;
+    --gutter: 2rem;
+    --gap: clamp(5rem, 11vw, 9rem);
     --font: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: var(--accent); text-underline-offset: 3px; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
+  img, svg { max-width: 100%; display: block; }
+  a { color: var(--accent); text-underline-offset: 4px; }
   a:hover { color: var(--accent-hover); }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
-  .skip {
-    position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--bg);
-    padding: .5rem 1rem; z-index: 10;
-  }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+  .wrap { width: min(100% - 2 * var(--gutter), 70rem); margin-inline: auto; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--bg); padding: .5rem 1rem; z-index: 10; }
   .skip:focus { left: 1rem; top: 1rem; }
 
-  header.site {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    padding: 1rem 0; border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; background: var(--bg); z-index: 5;
-  }
-  .brand img { height: 44px; width: auto; }
-  nav.main { display: none; gap: 1.5rem; }
+  /* Header */
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; }
+  .brand img { width: clamp(11.5rem, 56vw, 16.5rem); height: auto; mix-blend-mode: lighten; }
+  nav.main { display: none; gap: 2rem; margin-left: auto; margin-right: 1rem; }
   nav.main a { color: var(--text); text-decoration: none; }
   nav.main a:hover { color: var(--accent); }
-  .header-actions { display: flex; align-items: center; gap: .75rem; }
+  .lang { background: none; color: var(--text); border: 0; font: inherit; font-weight: 600; cursor: pointer; min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .lang:hover { color: var(--accent); }
 
-  .lang {
-    background: transparent; color: var(--text); border: 1px solid var(--line);
-    border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .9rem; cursor: pointer;
-  }
-  .lang:hover { border-color: var(--accent); color: var(--accent); }
+  /* The route: drawn by script in the page margins */
+  main { position: relative; }
+  .route { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+  .route path { fill: none; stroke-width: 4; stroke-linecap: round; }
+  .route .track { stroke: var(--line); }
+  .route .run { stroke: var(--accent); }
+  .route .start { fill: var(--bg); stroke: var(--accent); stroke-width: 4; }
+  .route .end { fill: var(--line); transition: fill .3s; }
+  .route .end.on { fill: var(--accent); }
+  main .wrap { position: relative; }
 
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
-    border-radius: 10px; padding: .8rem 1.25rem; border: 2px solid transparent; min-height: 48px;
-    transition: background-color .15s, color .15s, border-color .15s;
-  }
+  /* Type */
+  section { padding-block: calc(var(--gap) / 2); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2 { font-weight: 500; letter-spacing: -.025em; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 8.2vw, 6rem); line-height: 1.02; }
+  h2 { font-size: clamp(2rem, 4.6vw, 3.25rem); line-height: 1.1; }
+  h3 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 1.2rem; line-height: 1.5; max-width: 34em; margin-top: 1rem; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border-radius: 999px; padding: .8rem 1.6rem; border: 2px solid transparent; min-height: 52px; }
   .btn-primary { background: var(--accent); color: var(--bg); }
   .btn-primary:hover { background: var(--accent-hover); color: var(--bg); }
-  .btn-ghost { background: transparent; color: var(--text); border-color: var(--line); }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .btn[aria-disabled="true"], .btn:disabled { opacity: .6; cursor: not-allowed; }
+  .btn-ghost { color: var(--text); border-color: var(--field-line); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+  .btn[aria-disabled="true"] { border-style: dashed; cursor: not-allowed; }
+  .btn[aria-disabled="true"]:hover { border-color: var(--field-line); }
+  .btn:disabled { opacity: .6; cursor: not-allowed; }
 
-  section { padding: 4.5rem 0; }
-  section + section { border-top: 1px solid var(--line); }
-  h1, h2, h3 { line-height: 1.2; margin: 0 0 1rem; font-weight: 600; }
-  h1 { font-size: clamp(2rem, 6vw, 3.5rem); letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.6rem, 4vw, 2.25rem); }
-  h3 { font-size: 1.2rem; }
-  p { margin: 0 0 1rem; }
-  .eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; margin-bottom: .75rem; }
-  .lead { color: var(--muted); font-size: 1.15rem; max-width: 60ch; }
+  /* Hero */
+  .hero { padding-top: clamp(2.5rem, 7vw, 6rem); }
+  .hero-foot { display: grid; gap: 2rem; margin-top: clamp(2rem, 5vw, 4rem); }
+  .hero-foot .lead { margin: 0; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .hero-note { color: var(--muted); font-size: 1rem; margin-top: 1rem; }
 
-  .hero { padding: 3.5rem 0 4.5rem; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-  .hero-note { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+  /* Services: a plain list, read top to bottom */
+  .services { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: clamp(2rem, 4vw, 3rem); }
+  .service { display: grid; gap: .5rem; }
+  .service p { color: var(--muted); max-width: 34em; }
 
-  .grid { display: grid; gap: 1.25rem; }
-  .card {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem;
-  }
-  .card p { color: var(--muted); margin: 0; }
-  .icon { width: 40px; height: 40px; margin-bottom: 1rem; color: var(--accent); }
+  /* Concepts */
+  .cases { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: clamp(3rem, 6vw, 4.5rem) 2.5rem; }
+  .case { display: grid; gap: 1.25rem; align-content: start; }
+  .case .art { background: var(--panel); border-radius: 1.5rem; overflow: hidden; }
+  .case .art svg { width: 100%; height: auto; }
+  .case-text { display: grid; gap: .6rem; justify-items: start; }
+  .case-text p { color: var(--muted); max-width: 34em; }
+  .badge { background: var(--accent); color: var(--bg); font-weight: 600; font-size: .95rem; line-height: 1.3; border-radius: 999px; padding: .25rem .8rem; }
+  .case-text .concept-note { color: var(--text); }
 
-  .badge {
-    display: inline-block; background: transparent; color: var(--accent);
-    border: 1px solid var(--accent); border-radius: 999px; padding: .2rem .7rem;
-    font-size: .8rem; font-weight: 600; margin-bottom: .9rem;
-  }
-  .concept-note { color: var(--muted); font-size: .9rem; border-top: 1px dashed var(--line); padding-top: .75rem; margin-top: 1rem; }
+  /* Steps */
+  .steps { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; display: grid; gap: 2.5rem; }
+  .step { display: grid; align-content: start; grid-template-columns: 3.5rem 1fr; gap: .5rem 1rem; }
+  .step .num { font-size: 4rem; font-weight: 500; line-height: .85; color: var(--accent); grid-row: span 2; }
+  .step p { color: var(--muted); max-width: 30em; }
 
-  .steps { counter-reset: step; }
-  .step { position: relative; padding-left: 0; }
-  .step .num {
-    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
-    border-radius: 50%; border: 2px solid var(--accent); color: var(--accent); font-weight: 700; margin-bottom: 1rem;
-  }
+  /* About */
+  .about { display: grid; gap: 1.5rem; }
+  .about .say { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.4; max-width: 30em; text-wrap: pretty; }
+  .about .more { color: var(--muted); max-width: 36em; }
 
-  .about-grid { display: grid; gap: 2rem; align-items: start; }
-  .about-grid p { color: var(--muted); }
-
-  details.faq { border-bottom: 1px solid var(--line); padding: 1rem 0; }
-  details.faq summary {
-    cursor: pointer; font-weight: 600; font-size: 1.05rem; list-style: none; display: flex;
-    justify-content: space-between; gap: 1rem; color: var(--text);
-  }
+  /* FAQ */
+  .faq-grid { display: grid; gap: 2rem; }
+  details.faq { border-bottom: 1px solid var(--line); }
+  details.faq summary { cursor: pointer; font-weight: 500; font-size: 1.2rem; line-height: 1.35; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; }
   details.faq summary::-webkit-details-marker { display: none; }
-  details.faq summary::after { content: "+"; color: var(--accent); font-size: 1.4rem; line-height: 1; }
-  details.faq[open] summary::after { content: "−"; }
-  details.faq p { color: var(--muted); margin: .75rem 0 0; max-width: 70ch; }
+  /* Closed is a ring, open is a dot: the two ends of the route */
+  details.faq summary::after { content: ""; flex: none; width: 16px; height: 16px; border: 3px solid var(--accent); border-radius: 50%; }
+  details.faq[open] summary::after { background: var(--accent); }
   details.faq summary:hover { color: var(--accent); }
+  details.faq p { color: var(--muted); padding: 0 3rem 1.5rem 0; max-width: 38em; }
 
-  .contact-grid { display: grid; gap: 2rem; }
-  form.contact { display: grid; gap: 1rem; }
-  .field { display: grid; gap: .35rem; }
+  /* Contact */
+  #kontakt { padding-bottom: var(--gap); }
+  .contact-grid { display: grid; gap: 3rem; }
+  .contact-side { display: grid; gap: 1.5rem; justify-items: start; align-content: start; }
+  .contact-side .lead { margin: 0; }
+  .mail { font-size: clamp(1.5rem, 6.4vw, 2.1rem); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+  .contact-side .or { color: var(--muted); margin-bottom: -1.25rem; }
+  .contact-form { background: var(--panel); border-radius: 1.5rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
+  form.contact { margin-top: 1.75rem; }
+  form.contact fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 1.25rem; }
+  .form-row { display: grid; gap: 1.25rem; }
+  .field { display: grid; gap: .4rem; align-content: start; }
   .field label { font-weight: 500; }
-  .field .hint { color: var(--muted); font-size: .85rem; }
-  .field .error { color: #FF8A8A; font-size: .9rem; min-height: 0; }
-  input, select, textarea {
-    font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
-    border-radius: 10px; padding: .75rem .9rem; min-height: 48px; width: 100%;
-  }
-  textarea { min-height: 140px; resize: vertical; }
-  input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A8A; }
-  .check { display: flex; gap: .65rem; align-items: flex-start; font-size: .95rem; color: var(--muted); }
-  .check input { width: 20px; height: 20px; min-height: 0; margin-top: .2rem; accent-color: var(--accent); flex: none; }
+  .error, .form-status.err { color: #FF8A8A; font-size: .95rem; }
+  .error:empty, .form-status:empty { display: none; }
+  input, select, textarea { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--field-line); border-radius: .6rem; padding: .7rem .9rem; min-height: 50px; width: 100%; }
+  fieldset:disabled :is(input, select, textarea) { opacity: .65; cursor: not-allowed; }
+  textarea { min-height: 130px; resize: vertical; }
+  [aria-invalid="true"] { border-color: #FF8A8A; }
+  .check { display: flex; gap: .75rem; align-items: flex-start; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+  .check input { width: 22px; height: 22px; min-height: 0; margin: .1rem 0 0; accent-color: var(--accent); flex: none; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  .form-status { min-height: 1.5em; font-weight: 500; }
-  .form-status.ok { color: var(--text); }
-  .form-status.err { color: #FF8A8A; }
-  .notice {
-    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; color: var(--muted);
-  }
-  .notice strong { color: var(--text); }
+  .notice { color: var(--muted); }
+  .notice strong { display: block; color: var(--text); font-size: 1.25rem; font-weight: 500; }
 
-  footer.site {
-    border-top: 1px solid var(--line); padding: 2rem 0 2.5rem; color: var(--muted); font-size: .95rem;
-  }
-  .foot { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; justify-content: space-between; }
+  footer.site { background: var(--panel); color: var(--muted); padding: 2rem 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
   footer.site a { color: var(--text); }
   footer.site a:hover { color: var(--accent); }
 
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-  /* Wider screens */
-  @media (min-width: 640px) {
-    .grid.services, .grid.cases { grid-template-columns: repeat(2, 1fr); }
-    .grid.steps { grid-template-columns: repeat(3, 1fr); }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .foot { flex-direction: row; align-items: center; }
+  @media (min-width: 700px) {
+    :root { --gutter: 4rem; }
+    .hero-foot { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .service { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .cases { grid-template-columns: 1fr 1fr; }
+    .case.wide { grid-column: 1 / -1; grid-template-columns: 1.55fr 1fr; gap: 2.5rem; align-items: end; }
+    .form-row { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 960px) {
     nav.main { display: flex; }
-    .grid.services { grid-template-columns: repeat(4, 1fr); }
-    .grid.cases { grid-template-columns: repeat(3, 1fr); }
-    .about-grid { grid-template-columns: 1fr 1fr; }
-    .contact-grid { grid-template-columns: 1fr 1fr; }
+    .route path, .route .start { stroke-width: 6; }
+    .steps { grid-template-columns: repeat(3, 1fr); }
+    .step { grid-template-columns: 1fr; gap: .75rem; }
+    .step .num { font-size: 6.5rem; grid-row: auto; margin-bottom: .5rem; }
+    .about { grid-template-columns: 1fr 1.7fr; column-gap: 3rem; }
+    .about .more { grid-column: 2; }
+    .faq-grid { grid-template-columns: 1fr 1.7fr; gap: 3rem; }
+    .contact-grid { grid-template-columns: 1fr 1.25fr; gap: 4rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -303,45 +300,44 @@
 </div>
 
 <main id="glavni">
+  <svg class="route" id="route" aria-hidden="true" focusable="false"><path class="track"/><path class="run"/><circle class="start"/><circle class="end"/></svg>
 
   <!-- 1. Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <p class="eyebrow" data-hr="Development studio" data-en="Development studio">Development studio</p>
       <h1 id="hero-title" data-hr="Web stranice, automatizacija i eRačun za male firme" data-en="Websites, automation and eInvoicing for small businesses">Web stranice, automatizacija i eRačun za male firme</h1>
-      <p class="lead" data-hr="Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari." data-en="We build simple websites, cut manual data entry and help with eInvoicing. Short, clear and without extras.">Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a>
-        <a class="btn btn-ghost" href="#kontakt" data-hr="Zatraži ponudu" data-en="Request a quote">Zatraži ponudu</a>
+      <div class="hero-foot">
+        <p class="lead" data-hr="Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari." data-en="We build simple websites, cut manual data entry and help with eInvoicing. Short, clear and without extras.">Pravimo jednostavne web stranice, smanjujemo ručni unos i pomažemo s eRačunom. Kratko, jasno i bez suvišnih stvari.</p>
+        <div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt" data-hr="Zatraži ponudu" data-en="Request a quote">Zatraži ponudu</a>
+            <a class="btn btn-ghost" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a>
+          </div>
+          <p class="hero-note"><span data-hr="Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na" data-en="The booking calendar is coming soon. Until then, write to">Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na</span> <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>.</p>
+        </div>
       </div>
-      <p class="hero-note"><span data-hr="Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na" data-en="The booking calendar is coming soon. Until then, write to">Kalendar za zakazivanje dolazi uskoro. Do tada nam pišite na</span> <a href="mailto:info@voidroute.dev">info@voidroute.dev</a>.</p>
     </div>
   </section>
 
   <!-- 2. Services -->
   <section id="usluge" aria-labelledby="usluge-title">
     <div class="wrap">
-      <p class="eyebrow" data-hr="Usluge" data-en="Services">Usluge</p>
       <h2 id="usluge-title" data-hr="Što radimo" data-en="What we do">Što radimo</h2>
       <p class="lead" data-hr="Četiri stvari, za male firme i obrtnike." data-en="Four things, for small businesses and craftspeople.">Četiri stvari, za male firme i obrtnike.</p>
-      <div class="grid services">
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <div class="services">
+        <article class="service">
           <h3 data-hr="Web stranice za male firme i obrtnike" data-en="Websites for small businesses and craftspeople">Web stranice za male firme i obrtnike</h3>
           <p data-hr="Jasna stranica koja se dobro vidi na mobitelu i u Googleu. Kontakt, usluge i radno vrijeme na prvom pogledu." data-en="A clear site that looks good on a phone and shows up in Google. Contact, services and opening hours at a glance.">Jasna stranica koja se dobro vidi na mobitelu i u Googleu. Kontakt, usluge i radno vrijeme na prvom pogledu.</p>
         </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M4 6h6v4H4zM14 14h6v4h-6zM10 8h4v8"/><circle cx="19" cy="6" r="2"/></svg>
+        <article class="service">
           <h3 data-hr="Automatizacija procesa" data-en="Process automation">Automatizacija procesa</h3>
           <p data-hr="Manje ručnog unosa i ponavljajućeg posla u uredu. Povezujemo alate koje već koristite." data-en="Less manual entry and repetitive office work. We connect the tools you already use.">Manje ručnog unosa i ponavljajućeg posla u uredu. Povezujemo alate koje već koristite.</p>
         </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6z"/><path d="M9 12h6M9 16h4"/></svg>
+        <article class="service">
           <h3 data-hr="Pomoć s eRačunom" data-en="eInvoicing help">Pomoć s eRačunom</h3>
           <p data-hr="Postavljanje eRačuna, uvoz i povezivanje s vašim programom za fakturiranje." data-en="Setting up eInvoicing, importing invoices and connecting them to your invoicing software.">Postavljanje eRačuna, uvoz i povezivanje s vašim programom za fakturiranje.</p>
         </article>
-        <article class="card">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>
+        <article class="service">
           <h3 data-hr="AI integracija" data-en="AI integration">AI integracija</h3>
           <p data-hr="Praktične AI funkcije ugrađene u postojeći tok rada. Bez hype-a, samo ono što stvarno pomaže." data-en="Practical AI features built into the way you already work. No hype, only what actually helps.">Praktične AI funkcije ugrađene u postojeći tok rada. Bez hype-a, samo ono što stvarno pomaže.</p>
         </article>
@@ -352,27 +348,69 @@
   <!-- 3. Concept portfolio -->
   <section id="portfelj" aria-labelledby="portfelj-title">
     <div class="wrap">
-      <p class="eyebrow" data-hr="Portfelj" data-en="Portfolio">Portfelj</p>
       <h2 id="portfelj-title" data-hr="Koncepti i demonstracije" data-en="Concepts and demonstrations">Koncepti i demonstracije</h2>
       <p class="lead" data-hr="Ovo su koncepti, ne radovi za klijente. Pokazuju što bismo mogli napraviti za vašu firmu." data-en="These are concepts, not client work. They show what we could build for your business.">Ovo su koncepti, ne radovi za klijente. Pokazuju što bismo mogli napraviti za vašu firmu.</p>
-      <div class="grid cases">
-        <article class="card">
-          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+      <div class="cases">
+        <article class="case wide">
+          <div class="art">
+            <svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="v1"><path d="M112 370C70 300 80 240 128 200C146 184 146 160 134 136H214C202 160 202 184 220 200C268 240 278 300 236 370Z"/></clipPath>
+                <clipPath id="v2"><path d="M290 370C262 280 330 210 300 66H392C362 210 430 280 402 370Z"/></clipPath>
+                <clipPath id="v3"><path d="M462 370C424 330 430 262 474 240H550C594 262 600 330 562 370Z"/></clipPath>
+              </defs>
+              <g fill="none" stroke-width="4.5">
+                <g clip-path="url(#v1)" stroke="#FFFFFF"><path d="M0 60H640"/><path d="M0 67H640"/><path d="M0 74H640"/><path d="M0 81H640"/><path d="M0 88H640"/><path d="M0 95H640"/><path d="M0 102H640"/><path d="M0 109H640"/><path d="M0 116H640"/><path d="M0 123H640"/><path d="M0 130H640"/><path d="M0 137H640"/><path d="M0 144H640"/><path d="M0 151H640"/><path d="M0 158H640"/><path d="M0 165H640"/><path d="M0 172H640"/><path d="M0 179H640"/><path d="M0 186H640"/><path d="M0 193H640"/><path d="M0 200H640"/><path d="M0 207H640"/><path d="M0 214H640"/><path d="M0 221H640"/><path d="M0 228H640"/><path d="M0 235H640"/><path d="M0 242H640"/><path d="M0 249H640"/><path d="M0 256H640"/><path d="M0 263H640"/><path d="M0 270H640"/><path d="M0 277H640"/><path d="M0 284H640"/><path d="M0 291H640"/><path d="M0 298H640"/><path d="M0 305H640"/><path d="M0 312H640"/><path d="M0 319H640"/><path d="M0 326H640"/><path d="M0 333H640"/><path d="M0 340H640"/><path d="M0 347H640"/><path d="M0 354H640"/><path d="M0 361H640"/><path d="M0 368H640"/></g>
+                <g clip-path="url(#v2)" stroke="#FF6B2C"><path d="M0 60H640"/><path d="M0 67H640"/><path d="M0 74H640"/><path d="M0 81H640"/><path d="M0 88H640"/><path d="M0 95H640"/><path d="M0 102H640"/><path d="M0 109H640"/><path d="M0 116H640"/><path d="M0 123H640"/><path d="M0 130H640"/><path d="M0 137H640"/><path d="M0 144H640"/><path d="M0 151H640"/><path d="M0 158H640"/><path d="M0 165H640"/><path d="M0 172H640"/><path d="M0 179H640"/><path d="M0 186H640"/><path d="M0 193H640"/><path d="M0 200H640"/><path d="M0 207H640"/><path d="M0 214H640"/><path d="M0 221H640"/><path d="M0 228H640"/><path d="M0 235H640"/><path d="M0 242H640"/><path d="M0 249H640"/><path d="M0 256H640"/><path d="M0 263H640"/><path d="M0 270H640"/><path d="M0 277H640"/><path d="M0 284H640"/><path d="M0 291H640"/><path d="M0 298H640"/><path d="M0 305H640"/><path d="M0 312H640"/><path d="M0 319H640"/><path d="M0 326H640"/><path d="M0 333H640"/><path d="M0 340H640"/><path d="M0 347H640"/><path d="M0 354H640"/><path d="M0 361H640"/><path d="M0 368H640"/></g>
+                <g clip-path="url(#v3)" stroke="#8A93A6"><path d="M0 60H640"/><path d="M0 67H640"/><path d="M0 74H640"/><path d="M0 81H640"/><path d="M0 88H640"/><path d="M0 95H640"/><path d="M0 102H640"/><path d="M0 109H640"/><path d="M0 116H640"/><path d="M0 123H640"/><path d="M0 130H640"/><path d="M0 137H640"/><path d="M0 144H640"/><path d="M0 151H640"/><path d="M0 158H640"/><path d="M0 165H640"/><path d="M0 172H640"/><path d="M0 179H640"/><path d="M0 186H640"/><path d="M0 193H640"/><path d="M0 200H640"/><path d="M0 207H640"/><path d="M0 214H640"/><path d="M0 221H640"/><path d="M0 228H640"/><path d="M0 235H640"/><path d="M0 242H640"/><path d="M0 249H640"/><path d="M0 256H640"/><path d="M0 263H640"/><path d="M0 270H640"/><path d="M0 277H640"/><path d="M0 284H640"/><path d="M0 291H640"/><path d="M0 298H640"/><path d="M0 305H640"/><path d="M0 312H640"/><path d="M0 319H640"/><path d="M0 326H640"/><path d="M0 333H640"/><path d="M0 340H640"/><path d="M0 347H640"/><path d="M0 354H640"/><path d="M0 361H640"/><path d="M0 368H640"/></g>
+              </g>
+              <path d="M60 374H580" stroke="#66718A" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="case-text">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Koncept / Concept demo">Koncept / Concept demo</span>
           <h3>Ember Atelier</h3>
           <p data-hr="Personalizirani 3D printani ukrasi za dom. Koncept web stranice s katalogom i narudžbom." data-en="Personalised 3D-printed home decor. Concept website with a catalogue and ordering.">Personalizirani 3D printani ukrasi za dom. Koncept web stranice s katalogom i narudžbom.</p>
           <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+          </div>
         </article>
-        <article class="card">
-          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+        <article class="case">
+          <div class="art">
+            <svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+              <g transform="rotate(-5 160 200)">
+                <path d="M72 76H206L252 122V324H72Z" fill="#FFFFFF"/><path d="M206 76V122H252Z" fill="#8A93A6"/>
+                <g stroke="#0B0E17" stroke-width="8" stroke-linecap="round"><path d="M98 116H160M98 172H226M98 204H226M98 236H190"/></g>
+                <path d="M170 288H226" stroke="#FF6B2C" stroke-width="14" stroke-linecap="round"/>
+              </g>
+              <path d="M262 284C330 284 300 140 370 140H392" fill="none" stroke="#FF6B2C" stroke-width="8" stroke-linecap="round"/><circle cx="396" cy="140" r="13" fill="#FF6B2C"/>
+              <g fill="#243049"><rect x="424" y="84" width="172" height="44" rx="8"/><rect x="424" y="188" width="172" height="44" rx="8"/><rect x="424" y="240" width="172" height="44" rx="8"/><rect x="424" y="292" width="172" height="44" rx="8"/></g>
+              <rect x="424" y="136" width="172" height="44" rx="8" fill="#FF6B2C"/>
+              <g stroke-width="8" stroke-linecap="round"><path d="M444 158H500M544 158H576" stroke="#0B0E17"/><path d="M444 106H510M552 106H576M444 210H490M544 210H576M444 262H516M556 262H576M444 314H500M548 314H576" stroke="#8A93A6"/></g>
+            </svg>
+          </div>
+          <div class="case-text">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Koncept / Concept demo">Koncept / Concept demo</span>
           <h3 data-hr="Autoservis Radoslav" data-en="Autoservis Radoslav">Autoservis Radoslav</h3>
           <p data-hr="Koncept autoservisa s automatskim unosom računa dobavljača, bez ručnog prepisivanja." data-en="Concept for a car repair shop with automatic intake of supplier invoices, with no manual retyping.">Koncept autoservisa s automatskim unosom računa dobavljača, bez ručnog prepisivanja.</p>
           <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+          </div>
         </article>
-        <article class="card">
-          <span class="badge" data-hr="Koncept / Concept demo" data-en="Concept / Concept demo">Koncept / Concept demo</span>
+        <article class="case">
+          <div class="art">
+            <svg viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+              <path d="M166 118V104C166 92 186 92 186 76C186 62 172 54 160 58C151 61 147 68 147 76" fill="none" stroke="#FF6B2C" stroke-width="8" stroke-linecap="round"/>
+              <path d="M166 116L62 176V204H270V176Z" fill="none" stroke="#FF6B2C" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M134 140L62 180L36 254L78 270L88 244V344H244V244L254 270L296 254L270 180L198 140C190 160 142 160 134 140Z" fill="#FFFFFF"/>
+              <path d="M166 158V344" stroke="#8A93A6" stroke-width="4"/>
+              <rect x="336" y="80" width="54" height="50" rx="10" fill="#243049"/><rect x="402" y="80" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="468" y="80" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="534" y="80" width="54" height="50" rx="10" fill="#243049"/><rect x="336" y="142" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="402" y="142" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="468" y="142" width="54" height="50" rx="10" fill="#FF6B2C"/><rect x="534" y="142" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="336" y="204" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="402" y="204" width="54" height="50" rx="10" fill="#243049"/><rect x="468" y="204" width="54" height="50" rx="10" fill="#243049"/><rect x="534" y="204" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="336" y="266" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="402" y="266" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="468" y="266" width="54" height="50" rx="10" fill="none" stroke="#66718A" stroke-width="3"/><rect x="534" y="266" width="54" height="50" rx="10" fill="#243049"/>
+            </svg>
+          </div>
+          <div class="case-text">
+          <span class="badge" data-hr="Koncept / Concept demo" data-en="Koncept / Concept demo">Koncept / Concept demo</span>
           <h3 data-hr="Kemijsko čišćenje" data-en="Dry cleaner">Kemijsko čišćenje</h3>
           <p data-hr="Koncept za online narudžbu i rezervaciju termina za predaju i preuzimanje odjeće." data-en="Concept for online orders and booking a slot to drop off and collect clothes.">Koncept za online narudžbu i rezervaciju termina za predaju i preuzimanje odjeće.</p>
           <p class="concept-note" data-hr="Demonstracija, nije rad za klijenta." data-en="A demonstration, not client work.">Demonstracija, nije rad za klijenta.</p>
+          </div>
         </article>
       </div>
     </div>
@@ -381,48 +419,41 @@
   <!-- 4. How we work -->
   <section id="kako" aria-labelledby="kako-title">
     <div class="wrap">
-      <p class="eyebrow" data-hr="Kako radimo" data-en="How we work">Kako radimo</p>
       <h2 id="kako-title" data-hr="Tri koraka" data-en="Three steps">Tri koraka</h2>
-      <div class="grid steps">
-        <article class="card step">
+      <ol class="steps">
+        <li class="step">
           <div class="num" aria-hidden="true">1</div>
           <h3 data-hr="Razgovor" data-en="Talk">Razgovor</h3>
           <p data-hr="Javite se i kratko razgovaramo o tome što trebate i što vas muči." data-en="You get in touch and we talk briefly about what you need and what is slowing you down.">Javite se i kratko razgovaramo o tome što trebate i što vas muči.</p>
-        </article>
-        <article class="card step">
+        </li>
+        <li class="step">
           <div class="num" aria-hidden="true">2</div>
           <h3 data-hr="Ponuda" data-en="Quote">Ponuda</h3>
           <p data-hr="Dobijete jasnu ponudu s opsegom i cijenom, bez skrivenih stavki." data-en="You get a clear quote with scope and price, with no hidden items.">Dobijete jasnu ponudu s opsegom i cijenom, bez skrivenih stavki.</p>
-        </article>
-        <article class="card step">
+        </li>
+        <li class="step">
           <div class="num" aria-hidden="true">3</div>
           <h3 data-hr="Izrada i predaja" data-en="Build and handover">Izrada i predaja</h3>
           <p data-hr="Radimo u kratkim koracima i pokazujemo napredak. Na kraju predajemo sve i objašnjavamo kako s time dalje." data-en="We work in short steps and show progress as we go. At the end we hand everything over and explain how to carry on.">Radimo u kratkim koracima i pokazujemo napredak. Na kraju predajemo sve i objašnjavamo kako s time dalje.</p>
-        </article>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 
   <!-- 5. About -->
   <section id="o-nama" aria-labelledby="o-nama-title">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow" data-hr="O studiju" data-en="About the studio">O studiju</p>
-        <h2 id="o-nama-title" data-hr="Mali studio, jasni dogovori" data-en="A small studio, clear agreements">Mali studio, jasni dogovori</h2>
-      </div>
-      <div>
-        <p data-hr="voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti." data-en="voidroute is a small development studio. We build websites, automation and tools that solve a concrete problem, without unnecessary complexity.">voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti.</p>
-        <p data-hr="Sjedište nam je u Osijeku, a radimo s klijentima širom svijeta. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku." data-en="We are based in Osijek and work with clients around the world. Everything we hand over you can maintain yourself, and we can agree on support if you need it.">Sjedište nam je u Osijeku, a radimo s klijentima širom svijeta. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku.</p>
-      </div>
+    <div class="wrap about">
+      <h2 id="o-nama-title" data-hr="Mali studio, jasni dogovori" data-en="A small studio, clear agreements">Mali studio, jasni dogovori</h2>
+      <p class="say" data-hr="voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti." data-en="voidroute is a small development studio. We build websites, automation and tools that solve a concrete problem, without unnecessary complexity.">voidroute je mali development studio. Gradimo web stranice, automatizaciju i alate koji rješavaju konkretan problem, bez suvišne složenosti.</p>
+      <p class="more" data-hr="Sjedište nam je u Osijeku, a radimo s klijentima širom svijeta. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku." data-en="We are based in Osijek and work with clients around the world. Everything we hand over you can maintain yourself, and we can agree on support if you need it.">Sjedište nam je u Osijeku, a radimo s klijentima širom svijeta. Sve što predamo možete sami održavati, a po potrebi dogovorimo podršku.</p>
     </div>
   </section>
 
   <!-- 6. FAQ -->
   <section id="faq" aria-labelledby="faq-title">
-    <div class="wrap">
-      <p class="eyebrow">FAQ</p>
+    <div class="wrap faq-grid">
       <h2 id="faq-title" data-hr="Česta pitanja" data-en="Frequently asked questions">Česta pitanja</h2>
-
+      <div>
       <details class="faq">
         <summary data-hr="Koliko košta izrada?" data-en="How much does it cost?">Koliko košta izrada?</summary>
         <p data-hr="Cijena ovisi o opsegu posla. Ponudu dajemo na upit." data-en="The price depends on the scope of work. We give a quote on request.">Cijena ovisi o opsegu posla. Ponudu dajemo na upit.</p>
@@ -443,30 +474,30 @@
         <summary data-hr="Mogu li sam mijenjati stranicu nakon predaje?" data-en="Can I edit the site myself after handover?">Mogu li sam mijenjati stranicu nakon predaje?</summary>
         <p data-hr="Da. Predajemo stranicu tako da možete mijenjati tekst i slike. Održavanje dogovorimo po potrebi." data-en="Yes. We hand the site over so you can change text and images. We agree on maintenance if you need it.">Da. Predajemo stranicu tako da možete mijenjati tekst i slike. Održavanje dogovorimo po potrebi.</p>
       </details>
+      </div>
     </div>
   </section>
 
   <!-- 7. Contact -->
   <section id="kontakt" aria-labelledby="kontakt-title">
     <div class="wrap contact-grid">
-      <div>
-        <p class="eyebrow" data-hr="Kontakt" data-en="Contact">Kontakt</p>
+      <div class="contact-side">
         <h2 id="kontakt-title" data-hr="Javite nam se" data-en="Get in touch">Javite nam se</h2>
-        <p class="lead" data-hr="Opišite projekt u nekoliko rečenica. Odgovaramo u roku od jednog radnog dana." data-en="Describe your project in a few sentences. We reply within one working day.">Opišite projekt u nekoliko rečenica. Odgovaramo u roku od jednog radnog dana.</p>
-        <p><a class="btn btn-primary" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a></p>
-        <p data-hr="Ili pišite na" data-en="Or write to">Ili pišite na</p>
-        <p><a href="mailto:info@voidroute.dev">info@voidroute.dev</a></p>
+        <p class="lead" data-hr="Opišite projekt u nekoliko rečenica." data-en="Describe your project in a few sentences.">Opišite projekt u nekoliko rečenica.</p>
+        <p><a class="btn btn-ghost" href="#" aria-disabled="true" data-placeholder="true" data-hr="Zakaži poziv" data-en="Book a call">Zakaži poziv</a></p>
+        <p class="or" data-hr="Ili pišite na" data-en="Or write to">Ili pišite na</p>
+        <p><a class="mail" id="route-end" href="mailto:info@voidroute.dev">info@voidroute.dev</a></p>
       </div>
 
-      <div>
+      <div class="contact-form">
         <div class="notice" role="status" id="form-notice">
           <p><strong data-hr="Obrazac trenutno nije aktivan." data-en="The form is not active yet.">Obrazac trenutno nije aktivan.</strong>
           <span data-hr="Za sada nam pišite na info@voidroute.dev." data-en="For now, please write to info@voidroute.dev.">Za sada nam pišite na info@voidroute.dev.</span></p>
         </div>
 
         <!-- Form is kept in the markup for later; it does not submit while disabled. -->
-        <form class="contact" id="contact-form" action="/api/contact" method="post" novalidate style="margin-top:1.25rem">
-          <fieldset disabled style="border:0;padding:0;margin:0;display:grid;gap:1rem;">
+        <form class="contact" id="contact-form" action="/api/contact" method="post" novalidate>
+          <fieldset disabled>
             <div class="form-row">
               <div class="field">
                 <label for="name"><span data-hr="Ime i prezime" data-en="Full name">Ime i prezime</span> <span aria-hidden="true">*</span></label>
@@ -608,6 +639,75 @@
   document.querySelectorAll('[data-placeholder="true"]').forEach(function (a) {
     a.addEventListener("click", function (e) { e.preventDefault(); });
   });
+})();
+</script>
+
+<script>
+/* The route line: starts at the headline, changes sides between sections, ends at the email address. */
+(function () {
+  var main = document.getElementById("glavni"), svg = document.getElementById("route");
+  var track = svg.querySelector(".track"), run = svg.querySelector(".run");
+  var start = svg.querySelector(".start"), end = svg.querySelector(".end");
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+  var total = 0, endY = 0, now = 0, frame = 0;
+
+  function build() {
+    var box = main.getBoundingClientRect();
+    var wrap = main.querySelector(".wrap").getBoundingClientRect();
+    var margin = wrap.left - box.left, off = Math.min(margin / 2, 56);
+    var xs = [margin - off, wrap.right - box.left + off];
+    var r = Math.min(off, 36);
+    var h1 = document.getElementById("hero-title");
+    var y0 = h1.getBoundingClientRect().top - box.top + parseFloat(getComputedStyle(h1).fontSize) * .52;
+    var mail = document.getElementById("route-end").getBoundingClientRect();
+    endY = mail.top - box.top + mail.height / 2;
+    var dot = box.width < 700 ? 7 : 12;
+    var side = 0, d = "M" + xs[0] + " " + (y0 + dot);
+    Array.prototype.slice.call(main.querySelectorAll("section"), 1).forEach(function (sec) {
+      var y = sec.getBoundingClientRect().top - box.top;
+      var from = xs[side], to = xs[1 - side], dir = to > from ? 1 : -1;
+      d += "V" + (y - r) + "Q" + from + " " + y + " " + (from + dir * r) + " " + y +
+           "H" + (to - dir * r) + "Q" + to + " " + y + " " + to + " " + (y + r);
+      side = 1 - side;
+    });
+    d += "V" + endY;
+    track.setAttribute("d", d);
+    run.setAttribute("d", d);
+    total = run.getTotalLength();
+    run.style.strokeDasharray = total;
+    [[start, xs[0], y0], [end, xs[side], endY]].forEach(function (c) {
+      c[0].setAttribute("cx", c[1]); c[0].setAttribute("cy", c[2]); c[0].setAttribute("r", dot);
+    });
+    now = Math.min(now, total);
+    tick();
+  }
+
+  function goal() {
+    var root = document.documentElement;
+    if (still.matches || scrollY + innerHeight >= root.scrollHeight - 4) return total;
+    var y = innerHeight * .7 - main.getBoundingClientRect().top;
+    if (y >= endY) return total;
+    var lo = 0, hi = total;
+    while (hi - lo > 2) {
+      var mid = (lo + hi) / 2;
+      if (run.getPointAtLength(mid).y <= y) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  function tick() {
+    cancelAnimationFrame(frame);
+    var to = goal(), gap = to - now;
+    now = still.matches || Math.abs(gap) < 1 ? to : now + gap * .12;
+    run.style.strokeDashoffset = total - now;
+    end.classList.toggle("on", now >= total - 2);
+    if (now !== to) frame = requestAnimationFrame(tick);
+  }
+
+  addEventListener("scroll", tick, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(build).observe(main);
+  addEventListener("resize", build);
+  build();
 })();
 </script>
 
